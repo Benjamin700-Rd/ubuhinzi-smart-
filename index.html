@@ -1,0 +1,98 @@
+HTML
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<title>Ubuhinzi Smart</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f0f8f5;
+}
+
+header {
+    background: linear-gradient(green, darkgreen);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: green;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🌱 Ubuhinzi Smart</h1>
+<p>Amakuru ku buhinzi n’ibiciro</p>
+</header>
+
+<div class="container">
+
+<input type="text" id="search" placeholder="Shaka igihingwa...">
+
+<div class="card">
+<h2>🌾 Ibihingwa n’ibiciro</h2>
+<ul id="list"></ul>
+</div>
+
+</div>
+
+<script>
+const data = [
+    { name: "Ibigori", price: 300 },
+    { name: "Ibishyimbo", price: 500 },
+    { name: "Umuceri", price: 700 },
+    { name: "Ibirayi", price: 250 }
+];
+
+const list = document.getElementById("list");
+const search = document.getElementById("search");
+
+function showData(items){
+    list.innerHTML = "";
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item.name + " - " + item.price + " Frw";
+        list.appendChild(li);
+    });
+}
+
+search.addEventListener("keyup", () => {
+    const value = search.value.toLowerCase();
+    const filtered = data.filter(item =>
+        item.name.toLowerCase().includes(value)
+    );
+    showData(filtered);
+});
+
+showData(data);
+</script>
+
+</body>
+</html>
